@@ -1,0 +1,55 @@
+<button class="btn btn-success mb-3" (click)="openCreateSlot()">
+  + Create Slot
+</button>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Time</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let slot of slots">
+      <td>{{ slot.date }}</td>
+      <td>{{ slot.startTime }} - {{ slot.endTime }}</td>
+
+      <td>
+        <span class="badge"
+          [ngClass]="{
+            'bg-success': slot.status === 'AVAILABLE',
+            'bg-warning': slot.status === 'BOOKED',
+            'bg-danger': slot.status === 'CANCELLED'
+          }">
+          {{ slot.status }}
+        </span>
+      </td>
+
+      <td>
+        <button
+          class="btn btn-warning btn-sm me-2"
+          *ngIf="slot.status !== 'CANCELLED'"
+          (click)="openReschedule(slot.id)">
+          Reschedule
+        </button>
+
+        <button
+          class="btn btn-primary btn-sm me-2"
+          *ngIf="slot.status === 'AVAILABLE'"
+          (click)="book(slot.id)">
+          Book
+        </button>
+
+        <button
+          class="btn btn-danger btn-sm"
+          *ngIf="slot.status !== 'CANCELLED'"
+          (click)="cancel(slot.id)">
+          Cancel
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,12 @@
+<h4>Reschedule Slot</h4>
+
+<input type="date" class="form-control mb-2" [(ngModel)]="newDate">
+<input type="time" class="form-control mb-2" [(ngModel)]="newStartTime">
+<input type="time" class="form-control mb-3" [(ngModel)]="newEndTime">
+
+<button
+  class="btn btn-warning w-100"
+  [disabled]="!newDate || !newStartTime || !newEndTime"
+  (click)="save()">
+  Reschedule
+</button>

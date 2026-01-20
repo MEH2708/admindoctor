@@ -31,3 +31,24 @@ build/
 
 ### VS Code ###
 .vscode/
+
+
+# Build artifacts
+*.jar
+*.tar
+*.log
+target/
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+*.tar
+*.jar
+*.log
+target/
+node_modules/
+
